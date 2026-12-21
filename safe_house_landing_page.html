@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safe House — Автономная студия контента и стримов | Нарва</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#111417',
+            surface: '#171c20',
+            surfaceRaised: '#1e2429',
+            tealSoft: '#3b7a7f',
+            sandWarm: '#d9cbb8',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #111417;
+      color: #e7ecef;
+    }
+    body {
+      background-color: #111417;
+      color: #e7ecef;
+      overflow-x: hidden;
+    }
+    .hairline {
+      border-color: rgba(217, 203, 184, 0.14);
+    }
+    .focus-ring:focus-visible {
+      outline: 2px solid #3b7a7f;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#3b7a7f]/35 selection:text-[#f5efe6]">
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-40 border-b hairline bg-[#111417]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+      <a href="#top" class="flex items-center gap-3 rounded-xl focus-ring">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-[#3b7a7f]/50 bg-[#171c20] text-[#d9cbb8]">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+          </svg>
+        </span>
+        <div>
+          <div class="text-sm font-semibold tracking-wide text-[#f3eee7]">Safe House</div>
+          <div id="navSub" class="text-[11px] text-[#9aa5ae]">Нарва · Автономный формат</div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          type="button"
+          id="openSettingsBtn"
+          class="rounded-xl border hairline bg-[#171c20] px-3 py-2 text-xs font-medium text-[#c8d0d6] transition hover:border-[#3b7a7f]/70 hover:text-white focus-ring"
+          aria-label="Настройки ссылки"
+        >
+          <span id="settingsBtnLabel">Настройки ссылки</span>
+        </button>
+
+        <div class="inline-flex rounded-xl border hairline bg-[#171c20] p-0.5" role="group" aria-label="Language switcher">
+          <button type="button" data-lang="ru" class="lang-btn rounded-lg px-2.5 py-1.5 text-xs font-medium transition focus-ring">RU</button>
+          <button type="button" data-lang="en" class="lang-btn rounded-lg px-2.5 py-1.5 text-xs font-medium transition focus-ring">EN</button>
+        </div>
+
+        <a
+          href="#booking-gate"
+          id="topCta"
+          class="hidden rounded-xl bg-[#3b7a7f] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#468e94] sm:inline-flex focus-ring"
+        >
+          Перейти к бронированию
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <!-- Hero -->
+    <section class="border-b hairline py-14 sm:py-20">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+        <div class="space-y-6 lg:col-span-8">
+          <div class="inline-flex items-center gap-2 rounded-full border border-[#3b7a7f]/40 bg-[#171c20] px-3.5 py-1.5 text-xs text-[#d9cbb8]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#3b7a7f]"></span>
+            <span id="heroBadge">Приватный доступ по PIN · Без персонала на месте</span>
+          </div>
+
+          <h1 id="heroTitle" class="text-3xl font-semibold tracking-tight text-[#f5f1eb] sm:text-5xl sm:leading-[1.12]">
+            Спокойное автономное пространство для съёмок и стримов
+          </h1>
+
+          <p id="heroSubtitle" class="max-w-2xl text-base leading-relaxed text-[#adb7bf] sm:text-lg">
+            Safe House в Нарве создан для тихой самостоятельной работы: готовый свет и звук, гостевой ПК с автоочисткой, отсутствие камер внутри зала и прозрачные условия без лишних формальностей.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button
+              type="button"
+              id="heroPrimaryBtn"
+              class="rounded-xl bg-[#3b7a7f] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#468e94] focus-ring"
+            >
+              Перейти к бронированию
+            </button>
+            <button
+              type="button"
+              id="heroRulesBtn"
+              class="rounded-xl border hairline bg-[#171c20] px-5 py-3 text-sm font-medium text-[#e3e7ea] transition hover:border-[#d9cbb8]/40 focus-ring"
+            >
+              Открыть полный регламент
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border hairline bg-[#171c20] p-5 lg:col-span-4">
+          <div id="heroCardLabel" class="text-xs font-medium uppercase tracking-wider text-[#d9cbb8]">Ключевой принцип</div>
+          <p id="heroCardText" class="mt-2.5 text-sm leading-relaxed text-[#c3ccd2]">
+            Вы отвечаете за свой контент, мы — за тишину, технику и приватность. Никаких комиссий с доходов и скрытых записей.
+          </p>
+          <div class="mt-4 flex items-center justify-between border-t hairline pt-3 text-xs text-[#8e99a2]">
+            <span id="heroCardCity">Нарва, Эстония</span>
+            <span id="heroCardFormat">Solo · По согласованию</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Key Highlights -->
+    <section class="border-b hairline py-12 sm:py-16" aria-labelledby="highlightsHeading">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p id="highlightsEyebrow" class="text-xs font-medium uppercase tracking-wider text-[#3b7a7f]">Основа студии</p>
+          <h2 id="highlightsHeading" class="mt-1 text-xl font-semibold text-[#f3eee7] sm:text-2xl">Что важно знать до входа</h2>
+        </div>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <article class="rounded-2xl border hairline bg-[#171c20] p-5">
+          <div class="text-xs font-medium text-[#d9cbb8]">01 · Solo</div>
+          <h3 id="h1Title" class="mt-2 text-base font-semibold text-[#f3eee7]">Формат только Solo</h3>
+          <p id="h1Desc" class="mt-2 text-sm leading-relaxed text-[#a6b1b9]">
+            Дополнительные участники — только по предварительному согласованию. Датчики фиксируют присутствие 2 и более человек.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border hairline bg-[#171c20] p-5">
+          <div class="text-xs font-medium text-[#d9cbb8]">02 · Zero-Trace PC</div>
+          <h3 id="h2Title" class="mt-2 text-base font-semibold text-[#f3eee7]">Чистый компьютер</h3>
+          <p id="h2Desc" class="mt-2 text-sm leading-relaxed text-[#a6b1b9]">
+            В гостевом режиме данные стираются после сессии — сохраняйте файлы заранее. По запросу доступен личный аккаунт.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border hairline bg-[#171c20] p-5">
+          <div class="text-xs font-medium text-[#d9cbb8]">03 · Privacy</div>
+          <h3 id="h3Title" class="mt-2 text-base font-semibold text-[#f3eee7]">Камер внутри нет</h3>
+          <p id="h3Desc" class="mt-2 text-sm leading-relaxed text-[#a6b1b9]">
+            В съёмочном зале, у дивана и на рабочем месте нет камер и записи. Снаружи у двери — только контроль входа.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border hairline bg-[#171c20] p-5">
+          <div class="text-xs font-medium text-[#d9cbb8]">04 · Zero-Risk</div>
+          <h3 id="h4Title" class="mt-2 text-base font-semibold text-[#f3eee7]">Защита от случайностей</h3>
+          <p id="h4Desc" class="mt-2 text-sm leading-relaxed text-[#a6b1b9]">
+            Мелкие бытовые случайности покрывает студия. Умышленный ущерб или вынос техники влекут взыскание.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Rules & Privacy Tabs / Accordion -->
+    <section class="border-b hairline py-12 sm:py-16" aria-labelledby="rulesHeading">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p id="rulesEyebrow" class="text-xs font-medium uppercase tracking-wider text-[#3b7a7f]">Регламент и приватность</p>
+          <h2 id="rulesHeading" class="mt-1 text-xl font-semibold text-[#f3eee7] sm:text-2xl">Коротко о правилах</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-xl border hairline bg-[#171c20] p-1" role="tablist">
+            <button type="button" role="tab" data-tab="rules" class="tab-btn rounded-lg px-3.5 py-1.5 text-xs font-medium transition focus-ring">
+              Правила
+            </button>
+            <button type="button" role="tab" data-tab="privacy" class="tab-btn rounded-lg px-3.5 py-1.5 text-xs font-medium transition focus-ring">
+              Приватность и сеть
+            </button>
+          </div>
+          <a
+            id="gdocsViewerLink"
+            href="https://docs.google.com/document/d/1g1Qm4VuAerkkJpx0AFaK2yRdJ86qOyEnxH1DbAExlv4/preview"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-xl border hairline bg-[#171c20] px-3.5 py-2 text-xs font-medium text-[#d9cbb8] transition hover:border-[#3b7a7f] focus-ring"
+          >
+            Google Docs viewer
+          </a>
+        </div>
+      </div>
+
+      <div id="accordionContainer" class="mt-6 space-y-3"></div>
+    </section>
+
+    <!-- Cancellation & Timing Table -->
+    <section class="border-b hairline py-12 sm:py-16" aria-labelledby="cancelHeading">
+      <div class="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <p id="cancelEyebrow" class="text-xs font-medium uppercase tracking-wider text-[#3b7a7f]">Тайминг</p>
+          <h2 id="cancelHeading" class="mt-1 text-xl font-semibold text-[#f3eee7] sm:text-2xl">Отмена, перенос и слоты</h2>
+        </div>
+        <p id="cancelNote" class="text-xs text-[#a6b1b9]">Имя в бронировании должно совпадать с картой оплаты · Буфер не сдвигается</p>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border hairline bg-[#171c20]">
+        <table class="w-full min-w-[600px] border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b hairline bg-[#1e2429] text-xs uppercase tracking-wider text-[#d9cbb8]">
+              <th id="thWindow" class="px-4 py-3.5 font-medium">Окно до начала</th>
+              <th id="thTerms" class="px-4 py-3.5 font-medium">Условия</th>
+              <th id="thHow" class="px-4 py-3.5 font-medium">Как оформить</th>
+            </tr>
+          </thead>
+          <tbody id="cancelTableBody" class="divide-y divide-[#d9cbb8]/10 text-[#d3dbe0]"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Mandatory Consent Gate + Setmore Snippet -->
+    <section id="booking-gate" class="py-12 sm:py-16" aria-labelledby="gateHeading">
+      <div class="grid gap-6 lg:grid-cols-12">
+        <div class="rounded-2xl border hairline bg-[#171c20] p-6 sm:p-8 lg:col-span-7">
+          <p id="gateEyebrow" class="text-xs font-medium uppercase tracking-wider text-[#3b7a7f]">Обязательное подтверждение</p>
+          <h2 id="gateHeading" class="mt-1 text-xl font-semibold text-[#f3eee7] sm:text-2xl">Согласие перед переходом в Setmore</h2>
+          <p id="gateSubtitle" class="mt-2 text-sm leading-relaxed text-[#adb7bf]">
+            Поскольку в окне Setmore ссылка на регламент отображается как обычный текст, зафиксируйте согласие здесь — затем откроется календарь бронирования.
+          </p>
+
+          <label class="mt-6 flex cursor-pointer items-start gap-3.5 rounded-xl border hairline bg-[#111417] p-4 transition hover:border-[#3b7a7f]/60">
+            <input
+              type="checkbox"
+              id="consentCheckbox"
+              class="mt-1 h-4 w-4 shrink-0 rounded border-[#3b7a7f] bg-[#171c20] accent-[#3b7a7f] focus-ring"
+            />
+            <span id="consentLabelText" class="text-sm leading-relaxed text-[#e3e7ea]">
+              Я подтверждаю возраст 18+, формат Solo (доп. гости только по согласованию), совпадение имени с картой оплаты и принимаю регламент Safe House.
+            </span>
+          </label>
+
+          <div id="consentStamp" class="mt-4 hidden items-center gap-2 rounded-xl border border-[#3b7a7f]/40 bg-[#3b7a7f]/10 px-3.5 py-2.5 text-xs text-[#d9cbb8]">
+            <span class="h-2 w-2 rounded-full bg-[#3b7a7f]"></span>
+            <span id="consentStampText"></span>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              id="launchSetmoreBtn"
+              disabled
+              class="rounded-xl bg-[#3b7a7f] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#468e94] disabled:cursor-not-allowed disabled:opacity-40 focus-ring"
+            >
+              Открыть Setmore
+            </button>
+            <button
+              type="button"
+              id="openFullRulesFromGate"
+              class="rounded-xl border hairline bg-[#111417] px-4 py-3 text-sm font-medium text-[#c8d0d6] transition hover:text-white focus-ring"
+            >
+              Прочитать регламент
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col justify-between rounded-2xl border hairline bg-[#171c20] p-6 sm:p-8 lg:col-span-5">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span id="snippetTitle" class="text-xs font-medium uppercase tracking-wider text-[#d9cbb8]">Сниппет для Setmore</span>
+              <button
+                type="button"
+                id="copySnippetBtn"
+                class="rounded-lg border hairline bg-[#111417] px-3 py-1.5 text-xs font-medium text-[#e3e7ea] transition hover:border-[#3b7a7f] focus-ring"
+              >
+                Копировать
+              </button>
+            </div>
+            <p id="snippetHint" class="mt-2 text-xs text-[#9aa5ae]">
+              Вставьте в Our Booking Policy вместе со ссылкой на этот лендинг или просмотр документа.
+            </p>
+            <pre id="snippetBox" class="mt-4 whitespace-pre-wrap rounded-xl border hairline bg-[#111417] p-4 text-xs leading-relaxed text-[#d9e1e6]"></pre>
+          </div>
+
+          <div id="copyToast" class="mt-3 hidden text-xs text-[#69b3b8]"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t hairline bg-[#0d1013]">
+    <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-xs text-[#9aa5ae] sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <div class="space-y-1">
+        <div class="font-medium text-[#e3e7ea]">Safe House · Нарва, Эстония</div>
+        <div id="footerPenalty">Курение, вейпы, алкоголь и вечеринки запрещены — компенсация от 100 €.</div>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="https://t.me/+37255985298" target="_blank" rel="noopener noreferrer" class="hover:text-[#d9cbb8]">Telegram: +372 5598 5298</a>
+        <a href="https://wa.me/37255985298" target="_blank" rel="noopener noreferrer" class="hover:text-[#d9cbb8]">WhatsApp: +372 5598 5298</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="w-full max-w-lg rounded-2xl border hairline bg-[#171c20] p-6 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 id="settingsModalTitle" class="text-lg font-semibold text-[#f3eee7]">Настройки ссылок</h3>
+        <button type="button" data-close="settingsModal" class="rounded-lg px-2 py-1 text-sm text-[#9aa5ae] hover:bg-[#1e2429] hover:text-white focus-ring">✕</button>
+      </div>
+      <p id="settingsModalDesc" class="mt-1.5 text-xs text-[#9aa5ae]">
+        Ссылки сохраняются локально в браузере (localStorage) и сразу обновляют кнопку перехода и сниппет для Setmore.
+      </p>
+
+      <div class="mt-5 space-y-4">
+        <div>
+          <label for="setmoreUrlInput" id="setmoreLabel" class="block text-xs font-medium text-[#d9cbb8]">Ссылка на Setmore</label>
+          <input
+            id="setmoreUrlInput"
+            type="url"
+            class="mt-1.5 w-full rounded-xl border hairline bg-[#111417] px-3.5 py-2.5 text-sm text-white focus-ring"
+            placeholder="https://go.setmore.com/..."
+          />
+        </div>
+        <div>
+          <label for="gdocsUrlInput" id="gdocsLabel" class="block text-xs font-medium text-[#d9cbb8]">Ссылка на Google Docs (просмотр)</label>
+          <input
+            id="gdocsUrlInput"
+            type="url"
+            class="mt-1.5 w-full rounded-xl border hairline bg-[#111417] px-3.5 py-2.5 text-sm text-white focus-ring"
+            placeholder="https://docs.google.com/document/d/.../preview"
+          />
+        </div>
+      </div>
+
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button type="button" id="resetUrlsBtn" class="rounded-xl border hairline px-4 py-2 text-xs font-medium text-[#c8d0d6] hover:text-white focus-ring">
+          Сбросить
+        </button>
+        <button type="button" id="saveUrlsBtn" class="rounded-xl bg-[#3b7a7f] px-4 py-2 text-xs font-medium text-white hover:bg-[#468e94] focus-ring">
+          Сохранить
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Rules Drawer / Modal -->
+  <div id="rulesModal" class="fixed inset-0 z-50 hidden items-center justify-end bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="rulesModalTitle">
+    <div class="flex h-full w-full max-w-xl flex-col border-l hairline bg-[#171c20] p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b hairline pb-4">
+        <div>
+          <h3 id="rulesModalTitle" class="text-lg font-semibold text-[#f3eee7]">Полный регламент Safe House</h3>
+          <p id="rulesModalSub" class="text-xs text-[#9aa5ae]">Нарва · 18+ · Solo · Zero-Risk</p>
+        </div>
+        <button type="button" data-close="rulesModal" class="rounded-lg px-2.5 py-1.5 text-sm text-[#9aa5ae] hover:bg-[#1e2429] hover:text-white focus-ring">✕</button>
+      </div>
+      <div id="rulesModalBody" class="mt-5 flex-1 space-y-4 overflow-y-auto pr-1 text-sm leading-relaxed text-[#cfd7dd]"></div>
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t hairline pt-4">
+        <a
+          id="modalGdocsLink"
+          href="https://docs.google.com/document/d/1g1Qm4VuAerkkJpx0AFaK2yRdJ86qOyEnxH1DbAExlv4/preview"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-xs font-medium text-[#d9cbb8] underline underline-offset-4 hover:text-white"
+        >
+          Открыть в Google Docs
+        </a>
+        <button type="button" data-close="rulesModal" class="rounded-xl bg-[#3b7a7f] px-4 py-2 text-xs font-medium text-white hover:bg-[#468e94] focus-ring">
+          Закрыть
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Consent Modal -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+    <div class="w-full max-w-md rounded-2xl border hairline bg-[#171c20] p-6 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 id="bookingModalTitle" class="text-lg font-semibold text-[#f3eee7]">Подтверждение перед записью</h3>
+        <button type="button" data-close="bookingModal" class="rounded-lg px-2 py-1 text-sm text-[#9aa5ae] hover:bg-[#1e2429] hover:text-white focus-ring">✕</button>
+      </div>
+      <p id="bookingModalDesc" class="mt-2 text-sm leading-relaxed text-[#adb7bf]">
+        Отметьте согласие с регламентом, чтобы разблокировать переход в Setmore.
+      </p>
+      <label class="mt-4 flex cursor-pointer items-start gap-3 rounded-xl border hairline bg-[#111417] p-3.5">
+        <input id="modalConsentCheckbox" type="checkbox" class="mt-1 h-4 w-4 accent-[#3b7a7f] focus-ring" />
+        <span id="modalConsentText" class="text-xs leading-relaxed text-[#e3e7ea]">
+          Согласен с правилами Safe House, форматом Solo и условиями отмены.
+        </span>
+      </label>
+      <div class="mt-5 flex justify-end gap-2.5">
+        <button type="button" data-close="bookingModal" class="rounded-xl border hairline px-4 py-2 text-xs font-medium text-[#c8d0d6] focus-ring">Отмена</button>
+        <button
+          type="button"
+          id="modalGoSetmoreBtn"
+          disabled
+          class="rounded-xl bg-[#3b7a7f] px-4 py-2 text-xs font-medium text-white disabled:cursor-not-allowed disabled:opacity-40 focus-ring"
+        >
+          Перейти в Setmore
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DEFAULTS = {
+        setmoreUrl: 'https://go.setmore.com/',
+        gdocsUrl: 'https://docs.google.com/document/d/1g1Qm4VuAerkkJpx0AFaK2yRdJ86qOyEnxH1DbAExlv4/preview',
+      };
+
+      const STORAGE_KEYS = {
+        urls: 'safehouse_urls_v1',
+        consent: 'safehouse_consent_v1',
+        lang: 'safehouse_lang_v1',
+      };
+
+      const I18N = {
+        ru: {
+          navSub: 'Нарва · Автономный формат',
+          settingsBtnLabel: 'Настройки ссылки',
+          topCta: 'Перейти к бронированию',
+          heroBadge: 'Приватный доступ по PIN · Без персонала на месте',
+          heroTitle: 'Спокойное автономное пространство для съёмок и стримов',
+          heroSubtitle: 'Safe House в Нарве создан для тихой самостоятельной работы: готовый свет и звук, гостевой ПК с автоочисткой, отсутствие камер внутри зала и прозрачные условия без лишних формальностей.',
+          heroPrimaryBtn: 'Перейти к бронированию',
+          heroRulesBtn: 'Открыть полный регламент',
+          heroCardLabel: 'Ключевой принцип',
+          heroCardText: 'Вы отвечаете за свой контент, мы — за тишину, технику и приватность. Никаких комиссий с доходов и скрытых записей.',
+          heroCardCity: 'Нарва, Эстония',
+          heroCardFormat: 'Solo · По согласованию',
+          highlightsEyebrow: 'Основа студии',
+          highlightsHeading: 'Что важно знать до входа',
+          h1Title: 'Формат только Solo',
+          h1Desc: 'Дополнительные участники — только по предварительному согласованию. Датчики фиксируют присутствие 2 и более человек.',
+          h2Title: 'Чистый компьютер',
+          h2Desc: 'В гостевом режиме данные стираются после сессии — сохраняйте файлы заранее. По запросу доступен личный аккаунт.',
+          h3Title: 'Камер внутри нет',
+          h3Desc: 'В съёмочном зале, у дивана и на рабочем месте нет камер и записи. Снаружи у двери — только контроль входа.',
+          h4Title: 'Защита от случайностей',
+          h4Desc: 'Мелкие бытовые случайности покрывает студия. Умышленный ущерб или вынос техники влекут взыскание.',
+          rulesEyebrow: 'Регламент и приватность',
+          rulesHeading: 'Коротко о правилах',
+          tabRules: 'Правила',
+          tabPrivacy: 'Приватность и сеть',
+          gdocsViewerLink: 'Google Docs viewer',
+          cancelEyebrow: 'Тайминг',
+          cancelHeading: 'Отмена, перенос и слоты',
+          cancelNote: 'Имя в бронировании должно совпадать с картой оплаты · Буфер не сдвигается',
+          thWindow: 'Окно до начала',
+          thTerms: 'Условия',
+          thHow: 'Как оформить',
+          gateEyebrow: 'Обязательное подтверждение',
+          gateHeading: 'Согласие перед переходом в Setmore',
+          gateSubtitle: 'Поскольку в окне Setmore ссылка на регламент отображается как обычный текст, зафиксируйте согласие здесь — затем откроется календарь бронирования.',
+          consentLabelText: 'Я подтверждаю возраст 18+, формат Solo (доп. гости только по согласованию), совпадение имени с картой оплаты и принимаю регламент Safe House.',
+          consentStampPrefix: 'Согласие зафиксировано в браузере: ',
+          launchSetmoreBtn: 'Открыть Setmore',
+          openFullRulesFromGate: 'Прочитать регламент',
+          snippetTitle: 'Сниппет для Setmore',
+          snippetHint: 'Вставьте в Our Booking Policy вместе со ссылкой на этот лендинг или просмотр документа.',
+          copyBtn: 'Копировать',
+          copiedToast: 'Сниппет скопирован в буфер обмена.',
+          footerPenalty: 'Курение, вейпы, алкоголь и вечеринки запрещены — компенсация от 100 €.',
+          settingsModalTitle: 'Настройки ссылок',
+          settingsModalDesc: 'Ссылки сохраняются локально в браузере и сразу обновляют переход в Setmore и сниппет.',
+          setmoreLabel: 'Ссылка на Setmore',
+          gdocsLabel: 'Ссылка на Google Docs (просмотр)',
+          resetUrlsBtn: 'Сбросить',
+          saveUrlsBtn: 'Сохранить',
+          rulesModalTitle: 'Полный регламент Safe House',
+          rulesModalSub: 'Нарва · 18+ · Solo · Zero-Risk',
+          modalGdocsLink: 'Открыть в Google Docs',
+          bookingModalTitle: 'Подтверждение перед записью',
+          bookingModalDesc: 'Отметьте согласие с регламентом, чтобы разблокировать переход в Setmore.',
+          modalConsentText: 'Согласен с правилами Safe House, форматом Solo и условиями отмены.',
+          modalGoSetmoreBtn: 'Перейти в Setmore',
+          accordions: {
+            rules: [
+              { q: 'Доступ, PIN-код и формат Solo', a: 'PIN активен строго в рамках слота. Пространство рассчитано на формат Solo; дополнительные участники возможны только по предварительному согласованию. В квартире работают датчики присутствия (2+ человека).' },
+              { q: 'Компьютер и сохранение файлов', a: 'В гостевом режиме ПК автоматически очищается после сессии — сохраняйте отснятые файлы на SSD/флешку или в облако до конца смены. По запросу доступен отдельный личный аккаунт.' },
+              { q: 'Тишина после 23:00 и чистый воздух', a: 'После 23:00 по законам Эстонии — режим тишины (работа в наушниках). Курение, вейпы, IQOS, алкоголь и вечеринки запрещены; компенсация — от 100 €.' },
+              { q: 'Zero-Risk и контент', a: 'Случайные мелкие поломки покрывает программа Zero-Risk. За содержание съёмок и стримов отвечаете лично вы; комиссий с доходов нет.' },
+            ],
+            privacy: [
+              { q: 'Отсутствие камер внутри студии', a: 'В съёмочной зоне, у дивана и у ПК нет камер и записи. Снаружи у входной двери установлен только глазок для контроля доступа.' },
+              { q: 'Сеть и GDPR', a: 'Мы не ведём историю браузера и не передаём данные третьим лицам, кроме официальных запросов PPA Эстонии. Tor, I2P и даркнет-протоколы ограничены на уровне роутера.' },
+            ],
+          },
+          cancellation: [
+            { window: 'Более 24 часов', terms: 'Бесплатный перенос или полный возврат (за вычетом комиссии Stripe ~2–3%).', how: 'Самостоятельно по ссылке из письма-подтверждения.' },
+            { window: 'От 24 до 12 часов', terms: 'Возврат или компенсация 50% стоимости слота.', how: 'Напишите в Telegram / WhatsApp +372 5598 5298.' },
+            { window: 'Менее 12 часов / неявка', terms: 'Оплата не возвращается, перенос невозможен. Технический буфер не сдвигается.', how: 'Слот закреплён автоматически.' },
+          ],
+          fullRules: [
+            '1. Формат и доступ: 18+, автономный вход по PIN. Формат Solo; доп. гости — по согласованию. Датчики фиксируют присутствие 2+ человек.',
+            '2. Контент и доходы: за съёмки и стримы отвечаете лично вы. Студия не берёт комиссий с доходов.',
+            '3. Zero-Risk: случайные бытовые поломки покрывает студия. Умышленный ущерб или вынос техники (RFID) — взыскание и блокировка.',
+            '4. ПК и файлы: гостевой режим очищается после сессии; сохраняйте файлы заранее. По запросу — личный аккаунт.',
+            '5. Приватность: внутри камер нет. Снаружи у двери — только контроль входа. Сеть без логов; Tor/I2P ограничены.',
+            '6. Тишина и воздух: после 23:00 — наушники. Курение/вейпы/IQOS/алкоголь/вечеринки — компенсация от 100 €.',
+            '7. Тайминг: имя = карта оплаты. Буфер не сдвигается. >24ч — ок; 24–12ч — 50%; <12ч/неявка — 0 €.',
+          ],
+          snippet: (gdocsUrl) =>
+            `Safe House (Narva, Solo, 2+ sensors). Name = card; buffer fixed. Cancel: >24h OK, 24–12h 50%, <12h/no-show 0€. No smoke/parties (from 100€). No inside cameras; guest PC wipes after session. Rules: ${gdocsUrl}`,
+        },
+        en: {
+          navSub: 'Narva · Autonomous studio',
+          settingsBtnLabel: 'Link settings',
+          topCta: 'Go to booking',
+          heroBadge: 'Private PIN access · No on-site staff',
+          heroTitle: 'A calm, autonomous space for filming and streaming',
+          heroSubtitle: 'Safe House in Narva is built for quiet solo work: ready lighting and audio, auto-wiping guest PC, no cameras inside the room, and clear terms without clutter.',
+          heroPrimaryBtn: 'Go to booking',
+          heroRulesBtn: 'Read full rules',
+          heroCardLabel: 'Core principle',
+          heroCardText: 'You own your content; we handle silence, gear, and privacy. No revenue cuts or hidden recordings.',
+          heroCardCity: 'Narva, Estonia',
+          heroCardFormat: 'Solo · Prior approval',
+          highlightsEyebrow: 'Studio baseline',
+          highlightsHeading: 'Key details before booking',
+          h1Title: 'Solo format only',
+          h1Desc: 'Extra guests require prior approval. Presence sensors detect 2 or more people.',
+          h2Title: 'Zero-Trace PC',
+          h2Desc: 'Guest sessions wipe automatically — save files before ending. Personal accounts available on request.',
+          h3Title: 'No inside cameras',
+          h3Desc: 'Zero cameras or recording inside the filming room, sofa, or desk. Doorway peephole only outside.',
+          h4Title: 'Zero-Risk protection',
+          h4Desc: 'Accidental minor damage is covered by the studio. Intentional damage or theft results in recovery.',
+          rulesEyebrow: 'Rules & privacy',
+          rulesHeading: 'Rules at a glance',
+          tabRules: 'Rules',
+          tabPrivacy: 'Privacy & network',
+          gdocsViewerLink: 'Google Docs viewer',
+          cancelEyebrow: 'Timing',
+          cancelHeading: 'Cancellations, rescheduling & slots',
+          cancelNote: 'Booking name must match payment card · Buffer is never shifted',
+          thWindow: 'Before slot',
+          thTerms: 'Terms',
+          thHow: 'How to handle',
+          gateEyebrow: 'Mandatory confirmation',
+          gateHeading: 'Consent before opening Setmore',
+          gateSubtitle: 'Because Setmore displays policy links as plain text, confirm your agreement here before launching the booking calendar.',
+          consentLabelText: 'I confirm 18+, Solo format (extra guests by approval only), matching cardholder name, and agree to the Safe House rules.',
+          consentStampPrefix: 'Consent recorded in browser: ',
+          launchSetmoreBtn: 'Open Setmore',
+          openFullRulesFromGate: 'Read full rules',
+          snippetTitle: 'Setmore snippet',
+          snippetHint: 'Paste into Our Booking Policy along with your landing page or viewer link.',
+          copyBtn: 'Copy',
+          copiedToast: 'Snippet copied to clipboard.',
+          footerPenalty: 'Smoking, vapes, alcohol, and parties are prohibited — compensation from €100.',
+          settingsModalTitle: 'Link settings',
+          settingsModalDesc: 'URLs are saved locally in your browser and immediately update Setmore launch and snippet.',
+          setmoreLabel: 'Setmore booking URL',
+          gdocsLabel: 'Google Docs viewer URL',
+          resetUrlsBtn: 'Reset',
+          saveUrlsBtn: 'Save',
+          rulesModalTitle: 'Safe House full policy',
+          rulesModalSub: 'Narva · 18+ · Solo · Zero-Risk',
+          modalGdocsLink: 'Open in Google Docs',
+          bookingModalTitle: 'Confirm before booking',
+          bookingModalDesc: 'Check the consent box to unlock the Setmore booking link.',
+          modalConsentText: 'I agree to Safe House rules, Solo format, and cancellation terms.',
+          modalGoSetmoreBtn: 'Continue to Setmore',
+          accordions: {
+            rules: [
+              { q: 'Access, PIN & Solo format', a: 'PIN works strictly within your slot. Solo format only; extra guests require prior approval. Sensors detect 2+ people.' },
+              { q: 'PC & saving files', a: 'Guest PC wipes automatically after each session — export files to SSD/drive or cloud before finishing. Personal accounts available on request.' },
+              { q: 'Quiet hours & clean air', a: 'Estonian quiet hours apply after 23:00 (headphones only). Smoking, vapes, IQOS, alcohol, and parties are prohibited (from €100).' },
+              { q: 'Zero-Risk & content', a: 'Accidental minor damage is covered by Zero-Risk. You are responsible for your streams/content; no revenue commissions.' },
+            ],
+            privacy: [
+              { q: 'No cameras inside', a: 'No cameras or recording in the filming zone, sofa, or desk area. Only an exterior door peephole for entry safety.' },
+              { q: 'Network & GDPR', a: 'No browsing logs or third-party data sharing except lawful PPA Estonia requests. Tor, I2P, and darknet protocols are restricted.' },
+            ],
+          },
+          cancellation: [
+            { window: 'More than 24h', terms: 'Free reschedule or full refund (minus Stripe fee ~2–3%).', how: 'Self-service via confirmation email link.' },
+            { window: '24–12h', terms: '50% refund or slot compensation.', how: 'Message Telegram / WhatsApp +372 5598 5298.' },
+            { window: 'Under 12h / no-show', terms: 'Non-refundable, no reschedule. Buffer is not shifted.', how: 'Slot locked automatically.' },
+          ],
+          fullRules: [
+            '1. Format & access: 18+, autonomous PIN entry. Solo only; extra guests by approval. Sensors detect 2+ people.',
+            '2. Content & revenue: You are solely responsible for content/streams. No revenue cuts.',
+            '3. Zero-Risk: Accidental minor damage is covered. Intentional damage or theft (RFID) triggers recovery & ban.',
+            '4. PC & files: Guest mode wipes after session; save files early. Personal account on request.',
+            '5. Privacy: No cameras inside. Exterior entry peephole only. No browsing logs; Tor/I2P restricted.',
+            '6. Quiet & air: Headphones after 23:00. Smoking/vapes/IQOS/alcohol/parties — from €100.',
+            '7. Timing: Name = card. Buffer fixed. >24h OK; 24–12h 50%; <12h/no-show €0.',
+          ],
+          snippet: (gdocsUrl) =>
+            `Safe House (Narva, Solo, 2+ sensors). Name = card; buffer fixed. Cancel: >24h OK, 24–12h 50%, <12h/no-show €0. No smoke/parties (from €100). No inside cameras; guest PC wipes after session. Rules: ${gdocsUrl}`,
+        },
+      };
+
+      let currentLang = localStorage.getItem(STORAGE_KEYS.lang) === 'en' ? 'en' : 'ru';
+      let currentTab = 'rules';
+      let urls = loadUrls();
+      let consentStamp = localStorage.getItem(STORAGE_KEYS.consent) || '';
+
+      function loadUrls() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.urls);
+          if (!raw) return { ...DEFAULTS };
+          const parsed = JSON.parse(raw);
+          return {
+            setmoreUrl: parsed.setmoreUrl || DEFAULTS.setmoreUrl,
+            gdocsUrl: parsed.gdocsUrl || DEFAULTS.gdocsUrl,
+          };
+        } catch (e) {
+          return { ...DEFAULTS };
+        }
+      }
+
+      function saveUrls(next) {
+        urls = next;
+        try {
+          localStorage.setItem(STORAGE_KEYS.urls, JSON.stringify(urls));
+        } catch (e) {}
+      }
+
+      function renderLangButtons() {
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          const active = btn.dataset.lang === currentLang;
+          btn.className = `lang-btn rounded-lg px-2.5 py-1.5 text-xs font-medium transition focus-ring ${
+            active ? 'bg-[#3b7a7f] text-white' : 'text-[#9aa5ae] hover:text-white'
+          }`;
+        });
+      }
+
+      function renderTabs() {
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          const active = btn.dataset.tab === currentTab;
+          btn.className = `tab-btn rounded-lg px-3.5 py-1.5 text-xs font-medium transition focus-ring ${
+            active ? 'bg-[#3b7a7f] text-white' : 'text-[#9aa5ae] hover:text-white'
+          }`;
+        });
+
+        const t = I18N[currentLang];
+        const items = t.accordions[currentTab] || [];
+        const container = document.getElementById('accordionContainer');
+        container.innerHTML = items
+          .map(
+            (item, idx) => `
+          <div class="rounded-2xl border hairline bg-[#171c20] overflow-hidden">
+            <button
+              type="button"
+              class="acc-trigger flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-medium text-[#f3eee7] hover:bg-[#1e2429]/60 focus-ring"
+              aria-expanded="${idx === 0 ? 'true' : 'false'}"
+            >
+              <span>${item.q}</span>
+              <span class="acc-icon text-[#d9cbb8]">${idx === 0 ? '−' : '+'}</span>
+            </button>
+            <div class="acc-panel px-5 pb-4 text-sm leading-relaxed text-[#adb7bf] ${idx === 0 ? '' : 'hidden'}">
+              ${item.a}
+            </div>
+          </div>`
+          )
+          .join('');
+
+        container.querySelectorAll('.acc-trigger').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const expanded = btn.getAttribute('aria-expanded') === 'true';
+            const panel = btn.nextElementSibling;
+            const icon = btn.querySelector('.acc-icon');
+            btn.setAttribute('aria-expanded', String(!expanded));
+            panel.classList.toggle('hidden', expanded);
+            icon.textContent = expanded ? '+' : '−';
+          });
+        });
+      }
+
+      function renderCancellation() {
+        const rows = I18N[currentLang].cancellation;
+        document.getElementById('cancelTableBody').innerHTML = rows
+          .map(
+            (r) => `
+          <tr>
+            <td class="px-4 py-3.5 font-medium text-[#f3eee7]">${r.window}</td>
+            <td class="px-4 py-3.5">${r.terms}</td>
+            <td class="px-4 py-3.5 text-[#adb7bf]">${r.how}</td>
+          </tr>`
+          )
+          .join('');
+      }
+
+      function renderFullRulesModal() {
+        const t = I18N[currentLang];
+        document.getElementById('rulesModalBody').innerHTML = t.fullRules
+          .map((line) => `<p class="rounded-xl border hairline bg-[#111417] p-3.5">${line}</p>`)
+          .join('');
+        document.getElementById('modalGdocsLink').href = urls.gdocsUrl;
+      }
+
+      function renderConsentState() {
+        const checked = Boolean(consentStamp);
+        const cb = document.getElementById('consentCheckbox');
+        const mcb = document.getElementById('modalConsentCheckbox');
+        const launchBtn = document.getElementById('launchSetmoreBtn');
+        const modalGoBtn = document.getElementById('modalGoSetmoreBtn');
+        const stampBox = document.getElementById('consentStamp');
+        const stampText = document.getElementById('consentStampText');
+
+        cb.checked = checked;
+        mcb.checked = checked;
+        launchBtn.disabled = !checked;
+        modalGoBtn.disabled = !checked;
+
+        if (checked) {
+          stampBox.classList.remove('hidden');
+          stampBox.classList.add('flex');
+          stampText.textContent = `${I18N[currentLang].consentStampPrefix}${consentStamp}`;
+        } else {
+          stampBox.classList.add('hidden');
+          stampBox.classList.remove('flex');
+          stampText.textContent = '';
+        }
+      }
+
+      function setConsent(enabled) {
+        if (enabled) {
+          consentStamp = new Date().toLocaleString(currentLang === 'ru' ? 'ru-RU' : 'en-GB', {
+            dateStyle: 'medium',
+            timeStyle: 'short',
+          });
+          try {
+            localStorage.setItem(STORAGE_KEYS.consent, consentStamp);
+          } catch (e) {}
+        } else {
+          consentStamp = '';
+          try {
+            localStorage.removeItem(STORAGE_KEYS.consent);
+          } catch (e) {}
+        }
+        renderConsentState();
+      }
+
+      function renderUI() {
+        const t = I18N[currentLang];
+        document.documentElement.lang = currentLang;
+
+        const ids = [
+          'navSub', 'settingsBtnLabel', 'topCta', 'heroBadge', 'heroTitle', 'heroSubtitle',
+          'heroPrimaryBtn', 'heroRulesBtn', 'heroCardLabel', 'heroCardText', 'heroCardCity',
+          'heroCardFormat', 'highlightsEyebrow', 'highlightsHeading', 'h1Title', 'h1Desc',
+          'h2Title', 'h2Desc', 'h3Title', 'h3Desc', 'h4Title', 'h4Desc', 'rulesEyebrow',
+          'rulesHeading', 'gdocsViewerLink', 'cancelEyebrow', 'cancelHeading', 'cancelNote',
+          'thWindow', 'thTerms', 'thHow', 'gateEyebrow', 'gateHeading', 'gateSubtitle',
+          'consentLabelText', 'launchSetmoreBtn', 'openFullRulesFromGate', 'snippetTitle',
+          'snippetHint', 'footerPenalty', 'settingsModalTitle', 'settingsModalDesc',
+          'setmoreLabel', 'gdocsLabel', 'resetUrlsBtn', 'saveUrlsBtn', 'rulesModalTitle',
+          'rulesModalSub', 'modalGdocsLink', 'bookingModalTitle', 'bookingModalDesc',
+          'modalConsentText', 'modalGoSetmoreBtn',
+        ];
+        ids.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el && t[id]) el.textContent = t[id];
+        });
+
+        document.querySelector('[data-tab="rules"]').textContent = t.tabRules;
+        document.querySelector('[data-tab="privacy"]').textContent = t.tabPrivacy;
+        document.getElementById('copySnippetBtn').textContent = t.copyBtn;
+
+        document.getElementById('gdocsViewerLink').href = urls.gdocsUrl;
+        document.getElementById('snippetBox').textContent = t.snippet(urls.gdocsUrl);
+
+        renderLangButtons();
+        renderTabs();
+        renderCancellation();
+        renderFullRulesModal();
+        renderConsentState();
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (id === 'settingsModal') {
+          document.getElementById('setmoreUrlInput').value = urls.setmoreUrl;
+          document.getElementById('gdocsUrlInput').value = urls.gdocsUrl;
+        }
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+
+      function openSetmore() {
+        if (!consentStamp) return;
+        window.open(urls.setmoreUrl, '_blank', 'noopener,noreferrer');
+      }
+
+      // Events
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentLang = btn.dataset.lang;
+          try {
+            localStorage.setItem(STORAGE_KEYS.lang, currentLang);
+          } catch (e) {}
+          renderUI();
+        });
+      });
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentTab = btn.dataset.tab;
+          renderTabs();
+        });
+      });
+
+      document.getElementById('openSettingsBtn').addEventListener('click', () => openModal('settingsModal'));
+      document.getElementById('heroRulesBtn').addEventListener('click', () => openModal('rulesModal'));
+      document.getElementById('openFullRulesFromGate').addEventListener('click', () => openModal('rulesModal'));
+      document.getElementById('heroPrimaryBtn').addEventListener('click', () => openModal('bookingModal'));
+
+      document.querySelectorAll('[data-close]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.close));
+      });
+
+      ['settingsModal', 'rulesModal', 'bookingModal'].forEach((id) => {
+        document.getElementById(id).addEventListener('click', (e) => {
+          if (e.target.id === id) closeModal(id);
+        });
+      });
+
+      document.getElementById('consentCheckbox').addEventListener('change', (e) => setConsent(e.target.checked));
+      document.getElementById('modalConsentCheckbox').addEventListener('change', (e) => setConsent(e.target.checked));
+      document.getElementById('launchSetmoreBtn').addEventListener('click', openSetmore);
+      document.getElementById('modalGoSetmoreBtn').addEventListener('click', () => {
+        openSetmore();
+        closeModal('bookingModal');
+      });
+
+      document.getElementById('saveUrlsBtn').addEventListener('click', () => {
+        const setmoreInput = document.getElementById('setmoreUrlInput').value.trim();
+        const gdocsInput = document.getElementById('gdocsUrlInput').value.trim();
+        const isValidHttp = (u) => /^https?:\/\//i.test(u);
+        saveUrls({
+          setmoreUrl: isValidHttp(setmoreInput) ? setmoreInput : DEFAULTS.setmoreUrl,
+          gdocsUrl: isValidHttp(gdocsInput) ? gdocsInput : DEFAULTS.gdocsUrl,
+        });
+        renderUI();
+        closeModal('settingsModal');
+      });
+
+      document.getElementById('resetUrlsBtn').addEventListener('click', () => {
+        saveUrls({ ...DEFAULTS });
+        document.getElementById('setmoreUrlInput').value = urls.setmoreUrl;
+        document.getElementById('gdocsUrlInput').value = urls.gdocsUrl;
+        renderUI();
+      });
+
+      document.getElementById('copySnippetBtn').addEventListener('click', () => {
+        const text = document.getElementById('snippetBox').textContent || '';
+        const toast = document.getElementById('copyToast');
+        try {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand('copy');
+          document.body.removeChild(area);
+          toast.textContent = I18N[currentLang].copiedToast;
+          toast.classList.remove('hidden');
+        } catch (e) {
+          toast.textContent = 'Copy manually';
+          toast.classList.remove('hidden');
+        }
+      });
+
+      renderUI();
+    })();
+  </script>
+</body>
+</html>
