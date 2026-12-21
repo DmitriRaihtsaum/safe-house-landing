@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safe House — Регламент</title>
+  <style>
+    :root {
+      --bg: #0f1113;
+      --card: #16191d;
+      --text: #eceef1;
+      --muted: #9aa2ad;
+      --line: #262b32;
+      --accent: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 28px 16px 72px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    header {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 18px; border-bottom: 1px solid var(--line);
+    }
+    .brand { font-size: 20px; font-weight: 600; letter-spacing: 0.02em; }
+    .sub { color: var(--muted); font-size: 13px; }
+    .lang { display: flex; gap: 6px; }
+    button {
+      font: inherit; cursor: pointer; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--card); color: var(--text);
+      padding: 7px 14px; font-size: 14px;
+    }
+    button.active {
+      background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 600;
+    }
+    h1 { font-size: 26px; line-height: 1.25; margin: 26px 0 8px; font-weight: 600; }
+    h2 { font-size: 18px; margin: 0 0 12px; font-weight: 600; }
+    h3 { font-size: 16px; margin: 18px 0 6px; font-weight: 600; }
+    p { margin: 0 0 12px; }
+    .muted { color: var(--muted); }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+      padding: 20px 22px; margin-top: 20px;
+    }
+    ul { margin: 0; padding-left: 18px; }
+    li { margin-bottom: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+    th, td {
+      text-align: left; padding: 10px 8px;
+      border-bottom: 1px solid var(--line); vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 500; }
+    footer {
+      margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line);
+      color: var(--muted); font-size: 13px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="brand">SAFE HOUSE</div>
+        <div class="sub" data-i18n="meta">Нарва, Эстония · Формат: для совершеннолетних, автономный, Solo · Telegram / WhatsApp: +372 5598 5298</div>
+      </div>
+      <div class="lang">
+        <button id="btn-ru" class="active" onclick="setLang('ru')">RU</button>
+        <button id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+    </header>
+
+    <h1 data-i18n="title">Регламент пространства, приватность и условия бронирования</h1>
+    <p class="muted" data-i18n="intro">
+      Добро пожаловать в Safe House — уединённое пространство для съёмок и стримов. Оформляя слот, вы подтверждаете дееспособность и соглашаетесь с правилами: <a href="https://dmitriraihtsaum.github.io/safe-house/" style="color:inherit;">https://dmitriraihtsaum.github.io/safe-house/</a>
+    </p>
+
+    <section class="card">
+      <h2 data-i18n="s0_title">Коротко о главном</h2>
+      <ul>
+        <li data-i18n="s0_1"><strong>Формат:</strong> автономное пространство для совершеннолетних, формат Solo (гости — по согласованию), PIN активен в рамках слота.</li>
+        <li data-i18n="s0_2"><strong>Приватность:</strong> камер внутри нет, гостевой ПК стирает данные после сессии (файлы сохраняйте заранее), логов сети нет.</li>
+        <li data-i18n="s0_3"><strong>Оплата и время:</strong> имя в броне совпадает с картой, буфер между слотами фиксированный.</li>
+        <li data-i18n="s0_4"><strong>Отмена и перенос:</strong> &gt;24 ч — бесплатно/возврат (минус комиссия Stripe), 24–12 ч — 50%, &lt;12 ч и неявка — без возврата.</li>
+        <li data-i18n="s0_5"><strong>Порядок:</strong> Zero-Risk покрывает случайные мелочи; курение, алкоголь и вечеринки запрещены (от 100 €).</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="s1_title">01 Правила пространства</h2>
+      <ul>
+        <li data-i18n="s1_1"><strong>Честное бронирование и «Zero-Risk».</strong> Имя в анкете должно совпадать с именем на банковской карте. Мы понимаем, что на съёмке может случиться всякое: если вы случайно задели свет или пролили воду на клавиатуру — не переживайте, бытовые случайности студия берёт на себя. Защита не действует только при умышленной порче или попытке выноса техники (оборудование защищено RFID-метками — в таких случаях доступ закрывается навсегда и выставляется требование о возмещении).</li>
+        <li data-i18n="s1_2"><strong>Контент.</strong> За всё, что вы снимаете или транслируете, отвечаете лично вы. Студия даёт только площадку и технику — мы не лезем в ваши доходы и не берём комиссий.</li>
+        <li data-i18n="s1_3"><strong>Умный доступ.</strong> Персональный PIN-код от замка начинает работать в первую минуту вашей брони и отключается ровно в конце слота. Код привязан лично к вам — пожалуйста, не передавайте его другим людям.</li>
+        <li data-i18n="s1_4"><strong>Без лишних людей.</strong> Пространство рассчитано только на формат Solo. Вечеринки запрещены, а любые дополнительные участники возможны только по предварительному согласованию. Квартира оснащена датчиками и детектирует наличие 2 и более человек.</li>
+        <li data-i18n="s1_5"><strong>Тишина ночью.</strong> По законам Эстонии после 23:00 действует режим тишины. В ночные часы используйте студийные наушники для звука, музыки и трансляций.</li>
+        <li data-i18n="s1_6"><strong>Чистый воздух.</strong> Курение любого формата (включая вейпы, IQOS и электронные сигареты), а также алкоголь внутри студии запрещены. При нарушении выставляется счёт на компенсацию 100 € для глубокой химчистки и озонации помещения.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="s2_title">02 Приватность, компьютер и данные (GDPR)</h2>
+      <ul>
+        <li data-i18n="s2_1"><strong>Никаких камер внутри.</strong> В съёмочной зоне, у дивана и на рабочем месте нет и никогда не будет никаких камер или скрытой записи. Единственная камера-глазок установлена снаружи на входной двери в подъезд — только для контроля доступа и вашей безопасности.</li>
+        <li data-i18n="s2_2"><strong>Компьютер: гостевой режим или свой аккаунт.</strong> Выбирайте, как вам удобнее. В стандартном гостевом режиме (Zero-Trace PC) компьютер полностью и безвозвратно очищается при перезагрузке или завершении сессии — удаляются все файлы, пароли, кэш и история, поэтому сохраняйте отснятый материал на USB/SSD или в облако до конца смены. Если планируете работать регулярно, мы можем создать для вас отдельный личный аккаунт на ПК под вашим паролем. Ввод любых логинов и 2FA вы всегда выполняете самостоятельно.</li>
+        <li data-i18n="s2_3"><strong>GDPR и защита данных.</strong> Мы не собираем, не храним и не передаём ваши персональные данные третьим лицам. Исключение возможно только по официальному запросу от Департамента полиции и погранохраны Эстонии (PPA).</li>
+        <li data-i18n="s2_4"><strong>Чистая сеть без логов.</strong> Мы не ведём историю посещённых сайтов, IP-адресов и метаданных. Для стабильности трансляций и безопасности сети на уровне роутера ограничены Tor, I2P и даркнет-протоколы — при фиксации такой активности доступ по PIN-коду может быть приостановлен без возврата оплаты.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="s3_title">03 Перенос, отмена и тайминг</h2>
+      <p data-i18n="s3_lead">
+        Каждый слот бронируется индивидуально, а климат, уборка и выдача PIN-кодов работают автоматически. Нажимая «Оплатить», вы соглашаетесь со следующими условиями:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="th1">Когда меняете бронь</th>
+            <th data-i18n="th2">Как это работает</th>
+            <th data-i18n="th3">Финансовые условия</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-i18n="r_24_1">Более 24 часов до начала</td>
+            <td data-i18n="r_24_2">Отменить или перенести слот на другой свободный день можно самостоятельно по ссылке из письма-подтверждения.</td>
+            <td data-i18n="r_24_3">Перенос бесплатный. При отмене — полный возврат на карту (за вычетом комиссии Stripe ~2–3%).</td>
+          </tr>
+          <tr>
+            <td data-i18n="r_12_1">От 24 до 12 часов до начала</td>
+            <td data-i18n="r_12_2">Самостоятельное изменение закрыто. Напишите в поддержку в Telegram / WhatsApp (+372 5598 5298) или через контакты на странице бронирования — поможем вручную.</td>
+            <td data-i18n="r_12_3">Отмена: возврат 50% суммы. Перенос: сохраняем бронь с компенсацией 50% за удержание пустого слота.</td>
+          </tr>
+          <tr>
+            <td data-i18n="r_0_1">Менее 12 часов или неявка</td>
+            <td data-i18n="r_0_2">Слот закреплён окончательно: замок готовит персональный PIN-код, робот-пылесос и климат готовят студию к вашему приходу.</td>
+            <td data-i18n="r_0_3">Отмена и перенос невозможны, оплата не возвращается — сумма компенсирует простой студии.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 data-i18n="time_title">Важно про время сессии</h3>
+      <p data-i18n="time_1">
+        <strong>Фиксация слота:</strong> если вы забронировали время с 12:00 до 14:00, а зашли в 12:30, сессия всё равно закончится ровно в 14:00. Продлить слот «на ходу» не получится — сразу после окончания включается технический буфер конфиденциальности для подготовки студии.
+      </p>
+      <p data-i18n="time_2">
+        <strong>Выход вовремя:</strong> пожалуйста, освобождайте пространство к концу брони. Это сохраняет анонимность между гостями и спокойствие следующего автора.
+      </p>
+    </section>
+
+    <footer>
+      <div>Telegram / WhatsApp: +372 5598 5298</div>
+      <div>Safe House · Narva, Estonia</div>
+    </footer>
+  </div>
+
+  <script>
+    const dict = {
+      ru: {
+        meta: "Нарва, Эстония · Формат: для совершеннолетних, автономный, Solo · Telegram / WhatsApp: +372 5598 5298",
+        title: "Регламент пространства, приватность и условия бронирования",
+        intro: 'Добро пожаловать в Safe House — уединённое пространство для съёмок и стримов. Оформляя слот, вы подтверждаете дееспособность и соглашаетесь с правилами: <a href="https://dmitriraihtsaum.github.io/safe-house/" style="color:inherit;">https://dmitriraihtsaum.github.io/safe-house/</a>',
+        s0_title: "Коротко о главном",
+        s0_1: "<strong>Формат:</strong> автономное пространство для совершеннолетних, формат Solo (гости — по согласованию), PIN активен в рамках слота.",
+        s0_2: "<strong>Приватность:</strong> камер внутри нет, гостевой ПК стирает данные после сессии (файлы сохраняйте заранее), логов сети нет.",
+        s0_3: "<strong>Оплата и время:</strong> имя в броне совпадает с картой, буфер между слотами фиксированный.",
+        s0_4: "<strong>Отмена и перенос:</strong> &gt;24 ч — бесплатно/возврат (минус комиссия Stripe), 24–12 ч — 50%, &lt;12 ч и неявка — без возврата.",
+        s0_5: "<strong>Порядок:</strong> Zero-Risk покрывает случайные мелочи; курение, алкоголь и вечеринки запрещены (от 100 €).",
+        s1_title: "01 Правила пространства",
+        s1_1: "<strong>Честное бронирование и «Zero-Risk».</strong> Имя в анкете должно совпадать с именем на банковской карте. Мы понимаем, что на съёмке может случиться всякое: если вы случайно задели свет или пролили воду на клавиатуру — не переживайте, бытовые случайности студия берёт на себя. Защита не действует только при умышленной порче или попытке выноса техники (оборудование защищено RFID-метками — в таких случаях доступ закрывается навсегда и выставляется требование о возмещении).",
+        s1_2: "<strong>Контент.</strong> За всё, что вы снимаете или транслируете, отвечаете лично вы. Студия даёт только площадку и технику — мы не лезем в ваши доходы и не берём комиссий.",
+        s1_3: "<strong>Умный доступ.</strong> Персональный PIN-код от замка начинает работать в первую минуту вашей брони и отключается ровно в конце слота. Код привязан лично к вам — пожалуйста, не передавайте его другим людям.",
+        s1_4: "<strong>Без лишних людей.</strong> Пространство рассчитано только на формат Solo. Вечеринки запрещены, а любые дополнительные участники возможны только по предварительному согласованию. Квартира оснащена датчиками и детектирует наличие 2 и более человек.",
+        s1_5: "<strong>Тишина ночью.</strong> По законам Эстонии после 23:00 действует режим тишины. В ночные часы используйте студийные наушники для звука, музыки и трансляций.",
+        s1_6: "<strong>Чистый воздух.</strong> Курение любого формата (включая вейпы, IQOS и электронные сигареты), а также алкоголь внутри студии запрещены. При нарушении выставляется счёт на компенсацию 100 € для глубокой химчистки и озонации помещения.",
+        s2_title: "02 Приватность, компьютер и данные (GDPR)",
+        s2_1: "<strong>Никаких камер внутри.</strong> В съёмочной зоне, у дивана и на рабочем месте нет и никогда не будет никаких камер или скрытой записи. Единственная камера-глазок установлена снаружи на входной двери в подъезд — только для контроля доступа и вашей безопасности.",
+        s2_2: "<strong>Компьютер: гостевой режим или свой аккаунт.</strong> Выбирайте, как вам удобнее. В стандартном гостевом режиме (Zero-Trace PC) компьютер полностью и безвозвратно очищается при перезагрузке или завершении сессии — удаляются все файлы, пароли, кэш и история, поэтому сохраняйте отснятый материал на USB/SSD или в облако до конца смены. Если планируете работать регулярно, мы можем создать для вас отдельный личный аккаунт на ПК под вашим паролем. Ввод любых логинов и 2FA вы всегда выполняете самостоятельно.",
+        s2_3: "<strong>GDPR и защита данных.</strong> Мы не собираем, не храним и не передаём ваши персональные данные третьим лицам. Исключение возможно только по официальному запросу от Департамента полиции и погранохраны Эстонии (PPA).",
+        s2_4: "<strong>Чистая сеть без логов.</strong> Мы не ведём историю посещённых сайтов, IP-адресов и метаданных. Для стабильности трансляций и безопасности сети на уровне роутера ограничены Tor, I2P и даркнет-протоколы — при фиксации такой активности доступ по PIN-коду может быть приостановлен без возврата оплаты.",
+        s3_title: "03 Перенос, отмена и тайминг",
+        s3_lead: "Каждый слот бронируется индивидуально, а климат, уборка и выдача PIN-кодов работают автоматически. Нажимая «Оплатить», вы соглашаетесь со следующими условиями:",
+        th1: "Когда меняете бронь", th2: "Как это работает", th3: "Финансовые условия",
+        r_24_1: "Более 24 часов до начала", r_24_2: "Отменить или перенести слот на другой свободный день можно самостоятельно по ссылке из письма-подтверждения.", r_24_3: "Перенос бесплатный. При отмене — полный возврат на карту (за вычетом комиссии Stripe ~2–3%).",
+        r_12_1: "От 24 до 12 часов до начала", r_12_2: "Самостоятельное изменение закрыто. Напишите в поддержку в Telegram / WhatsApp (+372 5598 5298) или через контакты на странице бронирования — поможем вручную.", r_12_3: "Отмена: возврат 50% суммы. Перенос: сохраняем бронь с компенсацией 50% за удержание пустого слота.",
+        r_0_1: "Менее 12 часов или неявка", r_0_2: "Слот закреплён окончательно: замок готовит персональный PIN-код, робот-пылесос и климат готовят студию к вашему приходу.", r_0_3: "Отмена и перенос невозможны, оплата не возвращается — сумма компенсирует простой студии.",
+        time_title: "Важно про время сессии",
+        time_1: "<strong>Фиксация слота:</strong> если вы забронировали время с 12:00 до 14:00, а зашли в 12:30, сессия всё равно закончится ровно в 14:00. Продлить слот «на ходу» не получится — сразу после окончания включается технический буфер конфиденциальности для подготовки студии.",
+        time_2: "<strong>Выход вовремя:</strong> пожалуйста, освобождайте пространство к концу брони. Это сохраняет анонимность между гостями и спокойствие следующего автора."
+      },
+      en: {
+        meta: "Narva, Estonia · Format: adults-only, self-service, Solo · Telegram / WhatsApp: +372 5598 5298",
+        title: "Space Policy, Privacy & Booking Terms",
+        intro: 'Welcome to Safe House — a private space for filming and streaming. By booking a slot, you confirm legal capacity and accept the rules: <a href="https://dmitriraihtsaum.github.io/safe-house/" style="color:inherit;">https://dmitriraihtsaum.github.io/safe-house/</a>',
+        s0_title: "At a glance",
+        s0_1: "<strong>Format:</strong> adults-only, self-service Solo space (guests by approval), PIN active within your slot.",
+        s0_2: "<strong>Privacy:</strong> no inside cameras, guest PC wipes after session (save files first), no network logs.",
+        s0_3: "<strong>Booking & timing:</strong> cardholder name matches, fixed buffer between slots.",
+        s0_4: "<strong>Changes:</strong> &gt;24h — free/refund (minus Stripe fee), 24–12h — 50%, &lt;12h/no-show — non-refundable.",
+        s0_5: "<strong>Care:</strong> Zero-Risk covers minor accidents; smoking, alcohol, and parties are prohibited (from €100).",
+        s1_title: "01 Space Rules",
+        s1_1: "<strong>Honest booking & Zero-Risk.</strong> Your booking name must match your payment card. Minor accidental bumps or spills are covered by the studio. Coverage does not apply to intentional damage or removal of equipment (RFID-tagged — permanent ban and reimbursement claim).",
+        s1_2: "<strong>Content.</strong> You are solely responsible for everything you film or stream. We provide the space and gear only — no revenue share or commissions.",
+        s1_3: "<strong>Smart access.</strong> Your personal PIN activates at the start of your slot and expires at the end. Do not share it.",
+        s1_4: "<strong>Solo only.</strong> Parties are forbidden; additional guests require prior approval. Sensors detect 2+ people.",
+        s1_5: "<strong>Quiet hours.</strong> Estonian quiet hours apply after 23:00. Use studio headphones at night.",
+        s1_6: "<strong>Clean air.</strong> Smoking (vapes, IQOS, e-cigarettes) and alcohol are prohibited. Violations incur a €100 deep-cleaning and ozonation fee.",
+        s2_title: "02 Privacy, PC & Data (GDPR)",
+        s2_1: "<strong>No inside cameras.</strong> There are no cameras or recording inside the studio. Only an exterior peephole camera at the entrance door controls access.",
+        s2_2: "<strong>PC: guest mode or personal account.</strong> In guest mode (Zero-Trace PC), all data is wiped after the session — save files to USB/SSD or cloud first. Regular guests can request a personal account; logins and 2FA are always entered by you.",
+        s2_3: "<strong>GDPR & data protection.</strong> We do not collect, store, or share personal data with third parties, except upon official request from the Estonian Police and Border Guard Board (PPA).",
+        s2_4: "<strong>Clean network, no logs.</strong> We do not log browsing history, IP addresses, or metadata. Tor, I2P, and darknet protocols are restricted at the router level; detected use may suspend PIN access without refund.",
+        s3_title: "03 Rescheduling, Cancellation & Timing",
+        s3_lead: "Each slot is booked individually with automated climate, cleaning, and PIN delivery. By clicking Pay, you agree to the following terms:",
+        th1: "Time before start", th2: "How it works", th3: "Financial terms",
+        r_24_1: "More than 24 hours", r_24_2: "Cancel or reschedule to another open slot via the link in your confirmation email.", r_24_3: "Reschedule is free. Cancellation: full refund minus Stripe fee (~2–3%).",
+        r_12_1: "24 to 12 hours", r_12_2: "Self-service changes are closed. Message Telegram / WhatsApp (+372 5598 5298) for manual help.", r_12_3: "Cancellation: 50% refund. Reschedule: kept with a 50% credit/fee.",
+        r_0_1: "Under 12 hours or no-show", r_0_2: "Slot is locked: PIN, robot vacuum, and climate are prepared automatically.", r_0_3: "No refund and no reschedule.",
+        time_title: "Session timing",
+        time_1: "<strong>Fixed slot:</strong> a 12:00–14:00 booking still ends at 14:00 even if you arrive at 12:30. Extensions on the fly are not available due to the privacy buffer.",
+        time_2: "<strong>On-time exit:</strong> please vacate by the end of your slot to protect guest anonymity and the next creator."
+      }
+    };
+
+    function setLang(lang) {
+      document.getElementById("btn-ru").classList.toggle("active", lang === "ru");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.documentElement.lang = lang;
+      const t = dict[lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (t[k]) el.innerHTML = t[k];
+      });
+    }
+  </script>
+</body>
+</html>
